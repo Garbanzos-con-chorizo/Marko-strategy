@@ -1,0 +1,66 @@
+{
+    "entrypoint": "MarkoV4Pure",
+    "version": "4.0.0",
+    "description": "Markov regime-switching strategy with Bayesian filtering and volatility filters.",
+    "author": "Marko Strategy Team",
+    "telemetry_schema": {
+        "fields": [
+            {
+                "name": "phi",
+                "type": "float",
+                "description": "Regime stability metric (Markov transition probability)"
+            },
+            {
+                "name": "volatility",
+                "type": "float",
+                "description": "Current market volatility (std dev)"
+            },
+            {
+                "name": "markov_state",
+                "type": "string",
+                "description": "current_regime"
+            },
+            {
+                "name": "conviction_score",
+                "type": "float",
+                "description": "Computed trade conviction score (0.3 - 1.8)"
+            },
+            {
+                "name": "risk_multiplier",
+                "type": "float",
+                "description": "Dynamic risk sizing multiplier"
+            }
+        ],
+        "graphs": [
+            {
+                "name": "Regime Stability (Phi)",
+                "fields": [
+                    "phi"
+                ]
+            },
+            {
+                "name": "Volatility vs Threshold",
+                "fields": [
+                    "volatility"
+                ]
+            }
+        ]
+    },
+    "default_params": {
+        "sma_period": 50,
+        "phi_min": 0.02,
+        "phi_max": 0.95,
+        "min_risk": 0.02,
+        "max_risk": 0.12,
+        "risk_shape": 1.5,
+        "vol_window": 30,
+        "vol_ema_period": 120,
+        "vol_multiplier": 1.5,
+        "exit_on_vol_spike": false,
+        "min_bars": 150,
+        "phi_decay": 0.9,
+        "min_trade_prob": 0.15,
+        "bayes_prior_var": 0.002,
+        "bayes_obs_var": 0.004
+    }
+}
